@@ -8,9 +8,17 @@ We are using [Payload CMS](https://payloadcms.com) for the backend.
 
 3. Navigate to `APIs & Services` -> `Credentials` -> `+ Create Credentials` -> `OAuth Client ID`.
 
-4. You'll want to add the following Authorised redirect URIs:
+4. You'll want to add the following Authorised JavaScript origins:
+
+```
+http://localhost:3000
+https://your-website.fly.dev
+```
+
+5. You'll want to add the following Authorised redirect URIs:
 ```
 http://localhost:3000/api/auth/callback/google
+https://your-website.fly.dev/api/auth/callback/google
 ```
 
 5. Copy the `Client ID` and `Client Secret`.
