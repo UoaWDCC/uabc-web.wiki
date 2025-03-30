@@ -60,3 +60,12 @@ They are left as optional fields to take on the default template, but will be us
 | capacity?             | number    | The maximum capacity of members.                      | 60                            |
 | casualCapacity?       | number    | The maximum capacity of casuals.                      | 5                             |
 | gameSessionScheduleID | string    | The document ID of the gameSessionSchedule            |                               |
+
+## `booking` collection
+
+| Field          | Type      | Description                                                            | Example Value                 |
+|----------------|-----------|------------------------------------------------------------------------|-------------------------------|
+| id             | string    | The document ID                                                        |                               |
+| userID         | string    | The document ID of the user who made this booking                      |                               |
+| gameSessionID  | string    | The document ID of the game session                                    |                               |
+| playLevel      | playLevel | The player's skill level                                               | beginner                      |
