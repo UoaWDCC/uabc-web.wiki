@@ -16,22 +16,20 @@ We use [MongoDB](https://www.mongodb.com) to manage our database.
 ## `semester` collection
 
 Note that `bookingOpenTime` represents the number of milliseconds at a specific time of day, e.g. 8:00am (8 hours in ms).
-
-
-
-| Field           | Type      | Example Value       |
-|-----------------|-----------|---------------------|
-| id              | string    |                     |
-| name            | string    | Semester 2 2024     |
-| startDate       | timestamp | 2024-12-02          |
-| endDate         | timestamp | 2024-12-02          |
-| breakStart      | timestamp | 2024-12-02          |
-| breakEnd        | timestamp | 2024-12-02          |
-| bookingOpenDay  | weekday   | Wednesday           |
-| bookingOpenTime | number    | 123456754           |
-| createdAt       | timestamp | 2024-12-02          |
+| Field           | Type      | Description                                  | Example Value       |
+|-----------------|-----------|----------------------------------------------|---------------------|
+| id              | string    | The document ID                              |                     |
+| name            | string    | The semester's name                          | Semester 2 2024     |
+| startDate       | timestamp | The start date of the semester               | 2024-12-02          |
+| endDate         | timestamp | The end date of the semester                 | 2024-12-02          |
+| breakStart      | timestamp | The start date of semester break             | 2024-12-02          |
+| breakEnd        | timestamp | The end date of semester break               | 2024-12-02          |
+| bookingOpenDay  | weekday   | When the bookings open                       | Wednesday           |
+| bookingOpenTime | number    | What time the booking open on bookingOpenDay | 123456754           |
 
 ## `gameSessionSchedule` collection
+
+The `gameSessionSchedule` acts as a template for `gameSession`, there are several related fields that help derive data in `gameSession`. 
 
 | Field          | Type   | Description                                                            | Example Value                 |
 |----------------|--------|------------------------------------------------------------------------|-------------------------------|
@@ -45,6 +43,8 @@ Note that `bookingOpenTime` represents the number of milliseconds at a specific 
 | semesterID     | string | The document ID of the session                                         |                               |
 
 ## `gameSession` collection
+
+Most fields in this collection are derived from `gameSessionSchedule`. 
 
 Note that the `bookingOpen`, `bookingClose`, `startTime`, `endTime`, `capacity`, `casualCapacity` all don't inherit from `gameSessionSchedule` as these fields may be edited during the semester in the case of changes. 
 
