@@ -17,13 +17,16 @@ We use [MongoDB](https://www.mongodb.com) to manage our database.
 
 Note that `bookingOpenTime` represents the number of milliseconds at a specific time of day, e.g. 8:00am (8 hours in ms).
 
+
+
 | Field           | Type      | Example Value       |
 |-----------------|-----------|---------------------|
 | id              | string    |                     |
 | name            | string    | Semester 2 2024     |
 | startDate       | timestamp | 2024-12-02          |
 | endDate         | timestamp | 2024-12-02          |
-| breakDate       | timestamp | 2024-12-02          |
+| breakStart      | timestamp | 2024-12-02          |
+| breakEnd        | timestamp | 2024-12-02          |
 | bookingOpenDay  | weekday   | Wednesday           |
 | bookingOpenTime | number    | 123456754           |
 | createdAt       | timestamp | 2024-12-02          |
