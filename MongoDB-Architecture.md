@@ -63,6 +63,8 @@ They are left as optional fields to take on the default template, but will be us
 
 ## `booking` collection
 
+This acts as a bridge between the `user`, and `gameSession` collections. It essentially marks that a user has a reservation on a certain session. The amount of `booking`'s there are for a `gameSession` should supposedly limit the amount of available slots. 
+
 | Field          | Type      | Description                                                            | Example Value                 |
 |----------------|-----------|------------------------------------------------------------------------|-------------------------------|
 | id             | string    | The document ID                                                        |                               |
