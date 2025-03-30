@@ -1,4 +1,7 @@
 We use [MongoDB](https://www.mongodb.com) to manage our database.
+
+Refer to the following [link](https://payloadcms.com/docs/configuration/collections) for writing Payload CMS Collections.
+
 Take a look at [Payload Relationship](https://payloadcms.com/docs/fields/relationship) to see how relationships can work between different collections. 
 
 ## `user` collection
@@ -17,6 +20,9 @@ Take a look at [Payload Relationship](https://payloadcms.com/docs/fields/relatio
 ## `semester` collection
 
 Note that `bookingOpenTime` represents the number of milliseconds at a specific time of day, e.g. 8:00am (8 hours in ms).
+
+The rest of the time fields, `startDate`, `endDate`, `breakStart`, `breakEnd` represent actual dates and are represented as a `timestamp`.
+
 `weekday` will have an `enum`, see the link here: (tech debt, do this later)
 
 | Field           | Type      | Description                                  | Example Value       |
@@ -28,22 +34,24 @@ Note that `bookingOpenTime` represents the number of milliseconds at a specific 
 | breakStart      | timestamp | The start date of semester break             | 2024-12-02          |
 | breakEnd        | timestamp | The end date of semester break               | 2024-12-02          |
 | bookingOpenDay  | weekday   | When the bookings open                       | Wednesday           |
-| bookingOpenTime | number    | What time the booking open on bookingOpenDay | 123456754           |
+| bookingOpenTime | timestamp | What time the booking open on bookingOpenDay | 14:30               |
 
 ## `gameSessionSchedule` collection
 
+Note that `bookingOpen `, `bookingClose`, `startTime`, `endTime` represents the number of milliseconds at a specific time of day, e.g. 8:00am (8 hours in ms).
+
 The `gameSessionSchedule` acts as a template for `gameSession`, there are several related fields that help derive data in `gameSession`. 
 
-| Field          | Type   | Description                                                            | Example Value                 |
-|----------------|--------|------------------------------------------------------------------------|-------------------------------|
-| id             | string | The document ID                                                        |                               |
-| bookingOpen    | number | Time in milliseconds for when a bookingSession opens                   | 16000                         |
-| bookingClose   | number | Time in milliseconds for how long a booking period is                  | 16000                         |
-| startTime      | number | Time of the day in milliseconds of when the game session actually is   | 16000                         |
-| endTime        | number | Time of the day in milliseconds of when the game session actually ends | 16000                         |
-| capacity       | number | The maximum capacity of members.                                       | 60                            |
-| casualCapacity | number | The maximum capacity of casuals.                                       | 5                             |
-| semesterId     | string | The document ID of the session                                         |                               |
+| Field          | Type      | Description                                                            | Example Value                 |
+|----------------|-----------|------------------------------------------------------------------------|-------------------------------|
+| id             | string    | The document ID                                                        |                               |
+| bookingOpen    | timestamp | Time in milliseconds for when a bookingSession opens                   | 16000                         |
+| bookingClose   | timestamp | Time in milliseconds for how long a booking period is                  | 16000                         |
+| startTime      | timestamp | Time of the day in milliseconds of when the game session actually is   | 16000                         |
+| endTime        | timestamp | Time of the day in milliseconds of when the game session actually ends | 16000                         |
+| capacity       | number    | The maximum capacity of members.                                       | 60                            |
+| casualCapacity | number    | The maximum capacity of casuals.                                       | 5                             |
+| semesterId     | string    | The document ID of the session                                         |                               |
 
 ## `gameSession` collection
 
@@ -74,3 +82,14 @@ This acts as a bridge between the `user`, and `gameSession` collections. It esse
 | userId         | string    | The document ID of the user who made this booking                      |                               |
 | gameSessionId  | string    | The document ID of the game session                                    |                               |
 | playLevel      | playLevel | The player's skill level                                               | beginner                      |
+
+
+### Notes:
+
+**Converting `timestamp` to actual time of day
+
+`timestamp`'s are used for the actual "time" throughout the day as Payload by default supports this already. We just need to extract the `hour` and `minute` of the `timestamp` to convert that into milliseconds in a day. 
+```js
+const date = new Date()
+const totalMiliseconds = date.getHours() * 60 * 60 * 1000 + date.getMinutes() * 60 * 1000
+```
