@@ -16,6 +16,8 @@ We use [MongoDB](https://www.mongodb.com) to manage our database.
 ## `semester` collection
 
 Note that `bookingOpenTime` represents the number of milliseconds at a specific time of day, e.g. 8:00am (8 hours in ms).
+`weekday` will have an `enum`, see the link here: (tech debt, do this later)
+
 | Field           | Type      | Description                                  | Example Value       |
 |-----------------|-----------|----------------------------------------------|---------------------|
 | id              | string    | The document ID                              |                     |
