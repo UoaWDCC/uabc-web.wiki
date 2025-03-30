@@ -1,4 +1,5 @@
 We use [MongoDB](https://www.mongodb.com) to manage our database.
+Take a look at [Payload Relationship](https://payloadcms.com/docs/fields/relationship) to see how relationships can work between different collections. 
 
 ## `user` collection
 
@@ -42,7 +43,7 @@ The `gameSessionSchedule` acts as a template for `gameSession`, there are severa
 | endTime        | number | Time of the day in milliseconds of when the game session actually ends | 16000                         |
 | capacity       | number | The maximum capacity of members.                                       | 60                            |
 | casualCapacity | number | The maximum capacity of casuals.                                       | 5                             |
-| semesterID     | string | The document ID of the session                                         |                               |
+| semesterId     | string | The document ID of the session                                         |                               |
 
 ## `gameSession` collection
 
@@ -61,7 +62,7 @@ They are left as optional fields to take on the default template, but will be us
 | endTime?              | timestamp | The timestamp that this game session actually ends.   | 06 September 2024 at 00:00:00 |
 | capacity?             | number    | The maximum capacity of members.                      | 60                            |
 | casualCapacity?       | number    | The maximum capacity of casuals.                      | 5                             |
-| gameSessionScheduleID | string    | The document ID of the gameSessionSchedule            |                               |
+| gameSessionScheduleId | string    | The document ID of the gameSessionSchedule            |                               |
 
 ## `booking` collection
 
@@ -70,6 +71,6 @@ This acts as a bridge between the `user`, and `gameSession` collections. It esse
 | Field          | Type      | Description                                                            | Example Value                 |
 |----------------|-----------|------------------------------------------------------------------------|-------------------------------|
 | id             | string    | The document ID                                                        |                               |
-| userID         | string    | The document ID of the user who made this booking                      |                               |
-| gameSessionID  | string    | The document ID of the game session                                    |                               |
+| userId         | string    | The document ID of the user who made this booking                      |                               |
+| gameSessionId  | string    | The document ID of the game session                                    |                               |
 | playLevel      | playLevel | The player's skill level                                               | beginner                      |
