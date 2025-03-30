@@ -1,9 +1,10 @@
 We use [MongoDB](https://www.mongodb.com) to manage our database.
 
-## `users` collection
+## `user` collection
 
 | Field             | Type                | Example Value     |
 |-------------------|---------------------|-------------------|
+| id                | string              |                   |
 | firstName         | string              | John              |
 | lastName          | string              | Doe               |
 | role              | member\|admin\|NULL | member            |
@@ -12,12 +13,13 @@ We use [MongoDB](https://www.mongodb.com) to manage our database.
 | password          | string              |                   |
 | image             | string              | https://image.com |
 
-## `semesters` collection
+## `semester` collection
 
 Note that `bookingOpenTime` represents the number of milliseconds at a specific time of day, e.g. 8:00am (8 hours in ms).
 
 | Field           | Type      | Example Value       |
 |-----------------|-----------|---------------------|
+| id              | string    |                     |
 | name            | string    | Semester 2 2024     |
 | startDate       | timestamp | 2024-12-02          |
 | endDate         | timestamp | 2024-12-02          |
@@ -26,3 +28,32 @@ Note that `bookingOpenTime` represents the number of milliseconds at a specific 
 | bookingOpenTime | number    | 123456754           |
 | createdAt       | timestamp | 2024-12-02          |
 
+## `gameSessionSchedule` collection
+
+| Field          | Type   | Description                                                            | Example Value                 |
+|----------------|--------|------------------------------------------------------------------------|-------------------------------|
+| id             | string | The document ID                                                        |                               |
+| bookingOpen    | number | Time in milliseconds for when a bookingSession opens                   | 16000                         |
+| bookingClose   | number | Time in milliseconds for how long a booking period is                  | 16000                         |
+| startTime      | number | Time of the day in milliseconds of when the game session actually is   | 16000                         |
+| endTime        | number | Time of the day in milliseconds of when the game session actually ends | 16000                         |
+| capacity       | number | The maximum capacity of members.                                       | 60                            |
+| casualCapacity | number | The maximum capacity of casuals.                                       | 5                             |
+| semesterID     | string | The document ID of the session                                         |                               |
+
+## `gameSession` collection
+
+Note that the `bookingOpen`, `bookingClose`, `startTime`, `endTime`, `capacity`, `casualCapacity` all don't inherit from `gameSessionSchedule` as these fields may be edited during the semester in the case of changes. 
+
+They are left as optional fields to take on the default template, but will be used if the client changes the data. 
+
+| Field                 | Type      | Description                                           | Example Value                 |
+|-----------------------|-----------|-------------------------------------------------------|-------------------------------|
+| id                    | string    | The document ID                                       |                               |
+| bookingOpen           | timestamp | The timestamp that this booking opens                 | 06 September 2024 at 00:00:00 |
+| bookingClose?         | timestamp | The timestamp that this booking closes                | 06 September 2024 at 00:00:00 |
+| startTime             | timestamp | The timestamp that this game session actually starts. | 06 September 2024 at 00:00:00 |
+| endTime?              | timestamp | The timestamp that this game session actually ends.   | 06 September 2024 at 00:00:00 |
+| capacity?             | number    | The maximum capacity of members.                      | 60                            |
+| casualCapacity?       | number    | The maximum capacity of casuals.                      | 5                             |
+| gameSessionScheduleID | string    | The document ID of the gameSessionSchedule            |                               |
