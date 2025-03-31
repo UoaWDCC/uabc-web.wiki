@@ -13,6 +13,10 @@ git pull
 git checkout -b <branch name>
 ```
 
+Alternatively, you can create a branch by clicking `Create a branch`, under the `Development` tab of an Issue. 
+
+<img width="303" alt="Screenshot 2025-03-31 at 3 06 37 PM" src="https://github.com/user-attachments/assets/5f43805e-c014-422d-b1e4-5eb55634d52c" />
+
 ## Pull requests
 
 You must create a pull request when changing the `master` branch. Please request a review from another developer that has best knowledge towards the changes made. 
