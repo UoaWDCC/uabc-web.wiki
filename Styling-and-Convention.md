@@ -16,4 +16,4 @@ pnpm prettier --check .
 
 ## File names
 
-We are using `snake-case` for file names
+We are using `kebab-case` for file names
