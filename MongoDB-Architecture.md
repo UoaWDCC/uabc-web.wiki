@@ -31,7 +31,7 @@ These are the default auto generated collection data from Payload
 
 Note that `bookingOpenTime` represents a timestamp, but we only extract the hours and minutes. E.g. `12:00`.
 
-The rest of the time fields, `startDate`, `endDate`, `breakStart`, `breakEnd` represent actual dates and are represented as a `timestamp`.
+`startDate`, `endDate`, `breakStart`, `breakEnd` only represent dates as the time is assumed to be 00:00.
 
 `weekday` will have an `enum`, see the link here: (tech debt, do this later)
 
