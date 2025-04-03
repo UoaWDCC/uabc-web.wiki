@@ -16,16 +16,16 @@ These are the default auto generated collection data from Payload
 
 ## `user` collection
 
-| Field             | Type                | Example Value     |
-|-------------------|---------------------|-------------------|
-| id                | string              |                   |
-| firstName         | string              | John              |
-| lastName          | string              | Doe               |
-| role              | member\|admin\|NULL | member            |
-| remainingSessions | number              | 12                |
-| email             | string              | johndoe@gmail.com |
-| password          | string              |                   |
-| image             | string              | https://image.com |
+| Field             | Type                  | Example Value     |
+|-------------------|-----------------------|-------------------|
+| id                | string                |                   |
+| firstName         | string                | John              |
+| lastName          | string                | Doe               |
+| role              | member\|casual\|admin | member            |
+| remainingSessions | number                | 12                |
+| email             | string                | johndoe@gmail.com |
+| password          | string                |                   |
+| image             | string                | https://image.com |
 
 ## `semester` collection
 
