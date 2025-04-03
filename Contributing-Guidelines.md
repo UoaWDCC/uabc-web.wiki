@@ -17,6 +17,23 @@ Alternatively, you can create a branch by clicking `Create a branch`, under the 
 
 <img width="303" alt="Screenshot 2025-03-31 at 3 06 37 PM" src="https://github.com/user-attachments/assets/5f43805e-c014-422d-b1e4-5eb55634d52c" />
 
+## Commits
+
+I'd strongly recommend using [Semantic Commit Messages](https://sparkbox.com/foundry/semantic_commit_messages). 
+
+`chore, docs, feat, fix, refactor, style, test`
+
+E.g.
+```
+chore: add Oyster build script
+docs: explain hat wobble
+feat: add beta sequence
+fix: remove broken confirmation message
+refactor: share logic between 4d3d3d3 and flarhgunnstow
+style: convert tabs to spaces
+test: ensure Tayne retains clothing
+```
+
 ## Pull requests
 
 You must create a pull request when changing the `master` branch. Please request a review from another developer that has best knowledge towards the changes made. 
