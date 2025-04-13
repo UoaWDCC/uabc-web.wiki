@@ -1,5 +1,3 @@
-# Deployment
-
 ## Staging:
 
 The staging URL is: https://wdcc-uabc-staging.fly.dev/
