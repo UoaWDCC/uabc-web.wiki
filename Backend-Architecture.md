@@ -22,3 +22,9 @@ https://your-website.fly.dev/api/auth/callback/google
 ```
 
 5. Copy the `Client ID` and `Client Secret`.
+
+## JWT (JSON Web Token) Secret
+In this project, we are using [JWT](https://jwt.io/) (with [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken)) with authentication to pass user data and the Google `access_token`. JWT tokens require a secret which is defined in `env`.
+
+To generate a JWT secret, you can run `node -e "console.log(crypto.randomBytes(64).toString('hex'))"` in your terminal to generate such.
+As shown in `.env.example`, the environment variable is named `JWT_SECRET`, so you can paste this key and value into your env file.
