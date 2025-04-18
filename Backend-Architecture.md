@@ -17,8 +17,8 @@ https://your-website.fly.dev
 
 5. You'll want to add the following Authorised redirect URIs:
 ```
-http://localhost:3000/api/auth/callback/google
-https://your-website.fly.dev/api/auth/callback/google
+http://localhost:3000/api/auth/google/callback
+https://your-website.fly.dev/api/auth/google/callback/
 ```
 
 5. Copy the `Client ID` and `Client Secret`.
