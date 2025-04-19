@@ -14,6 +14,22 @@ These are the default auto generated collection data from Payload
 | email             | string              | johndoe@gmail.com |
 | password          | string              |                   |
 
+## `authentication` collection
+
+| Field                    | Type      | Description                                  | Example Value                 |
+|--------------------------|-----------|----------------------------------------------|-------------------------------|
+| id                       | string    | The document ID                              |                               |
+| user                     | User      | The user that's related to this auth         |                               |
+| type                     | string    | The type of authentication used              | oauth                         |
+| provider                 | string    | The provider of the authentication used      | google                        |
+| providerAccountId        | string    | The google account id                        |                               |
+| refreshToken?            | string    | The refresh token of the user authentication |                               |
+| accessToken              | string    | The access token of the user authentication  |                               |
+| expiresAt                | number    | The expiration time of the access token      |                               |
+| tokenType?               | string    | The type of token                            |                               |
+| scope                    | string    | The scope of the token                       |                               |
+| idToken                  | string    | The id token of the user authentication      |                               |
+
 ## `user` collection
 
 | Field             | Type                  | Example Value     |
