@@ -218,20 +218,14 @@ packages:
 
 Common issues and solutions:
 
-1. **Cache Issues**
-   ```bash
-   # Clear Turborepo cache
-   pnpm turbo clean
-   ```
-
-2. **Dependency Issues**
+1. **Dependency Issues**
    ```bash
    # Clean install
    pnpm clean
    pnpm install
    ```
 
-3. **Build Failures**
+2. **Build Failures**
    - Check task dependencies in turbo.json
    - Verify package.json scripts
    - Check for missing dependencies
