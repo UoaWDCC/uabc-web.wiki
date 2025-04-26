@@ -50,6 +50,8 @@ uabc-web/
 │   └── ui/              # Shared UI components
 ```
 
+Checkout https://llm.taroj1205.workers.dev/UoAWDCC/uabc-web for full structure of the repository.
+
 ## Key Benefits
 
 1. **Shared Dependencies**: All projects use the same version of dependencies, preventing version conflicts.
