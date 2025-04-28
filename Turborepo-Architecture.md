@@ -138,7 +138,6 @@ pnpm check-types --filter backend  # Check types backend only
 Note: The `--filter` flag allows you to run commands for specific workspaces. You can also use patterns like:
 - `--filter "./apps/*"` - Run command for all apps
 - `--filter "./packages/*"` - Run command for all packages
-- `--filter "!backend"` - Run command for everything except backend
 
 ### Adding New Packages
 
