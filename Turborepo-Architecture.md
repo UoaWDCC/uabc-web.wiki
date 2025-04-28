@@ -132,7 +132,7 @@ pnpm test --filter backend       # Test backend only
 
 # Other useful filter commands
 pnpm lint --filter frontend      # Lint frontend only
-pnpm typecheck --filter backend  # Typecheck backend only
+pnpm check-types --filter backend  # Check types backend only
 ```
 
 Note: The `--filter` flag allows you to run commands for specific workspaces. You can also use patterns like:
