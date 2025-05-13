@@ -19,7 +19,7 @@ Alternatively, you can create a branch by clicking `Create a branch`, under the 
 
 ## Commits
 
-Please take a look at [Semantic Commit Messages](https://sparkbox.com/foundry/semantic_commit_messages), we have commit lints that enforce this rule. 
+Please take a look at [Semantic Commit Messages](https://www.conventionalcommits.org/en/v1.0.0/), we have commit lints that enforce this rule. 
 
 Commit types must be one of: 
 ```
