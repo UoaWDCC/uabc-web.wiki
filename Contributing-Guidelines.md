@@ -19,9 +19,12 @@ Alternatively, you can create a branch by clicking `Create a branch`, under the 
 
 ## Commits
 
-I'd strongly recommend using [Semantic Commit Messages](https://sparkbox.com/foundry/semantic_commit_messages). 
+Please take a look at [Semantic Commit Messages](https://sparkbox.com/foundry/semantic_commit_messages), we have commit lints that enforce this rule. 
 
-`chore, docs, feat, fix, refactor, style, test`
+Commit types must be one of: 
+```
+[build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test]
+```
 
 E.g.
 ```
