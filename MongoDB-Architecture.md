@@ -9,7 +9,7 @@ Take a look at [Payload Relationship](https://payloadcms.com/docs/fields/relatio
 >
 > Also note that all fields by default generate a `createdAt` and `updatedAt` field. These are not listed here.
 
-## `admin` collection
+## `Admin` collection
 
 These are the default auto generated collection data from Payload. There are several other auto-generated fields that are not listed here: `resetPasswordToken`, `resetPasswordExpiration`, `salt`, `hash`, `loginAttempts`, `lockUntil`, `password`.
 
@@ -19,7 +19,9 @@ These are the default auto generated collection data from Payload. There are sev
 | email     | string | The email of the admin           | johndoe@gmail.com |
 | password? | string | The hashed password of the admin |                   |
 
-## `authentication` collection
+## `Authentication` collection
+
+The `Authentication` collection manages the authentication of the user. It is used to store the authentication information of the user without having any of it exposed.
 
 | Field              | Type     | Description                                  | Example Value |
 | ------------------ | -------- | -------------------------------------------- | ------------- |
@@ -35,7 +37,9 @@ These are the default auto generated collection data from Payload. There are sev
 | scope?             | string   | The scope of the token                       |               |
 | idToken?           | string   | The id token of the user authentication      |               |
 
-## `user` collection
+## `User` collection
+
+The `User` collection manages the user data. A few of the fields here are optional additional information for post-signup onboarding.
 
 | Field                | Type                  | Description                      | Example Value     |
 | -------------------- | --------------------- | -------------------------------- | ----------------- |
@@ -51,7 +55,9 @@ These are the default auto generated collection data from Payload. There are sev
 | email                | string                | The email of the user            | johndoe@gmail.com |
 | image?               | string                | An optional profile image        | https://image.com |
 
-## `semester` collection
+## `Semester` collection
+
+The `Semester` collection manages the semester data. It is used to store the semester information for the game sessions.
 
 Note that `bookingOpenTime` represents a timestamp, but we only extract the hours and minutes. E.g. `12:00`.
 
@@ -70,15 +76,13 @@ Note that `bookingOpenTime` represents a timestamp, but we only extract the hour
 | bookingOpenDay  | weekday   | When the bookings open                 | Wednesday                     |
 | bookingOpenTime | timestamp | What time the booking open on open day | 01 January 1970 at 12:00:00   |
 
-## `gameSessionSchedule` collection
+## `GameSessionSchedule` collection
+
+The `GameSessionSchedule` collection acts as a template for `gameSession`, there are several related fields that help derive data in `gameSession`. These fields are `startTime`, `endTime`, `capacity`, `casualCapacity`.
 
 Note that `startTime`, `endTime` represent a full timestamp but we only extract the hours and minutes. E.g. they are represented as `01 January 1970 at 12:00:00` although we only care about the `12:00` part.
 
-The `gameSessionSchedule` acts as a template for `gameSession`, there are several related fields that help derive data in `gameSession`. These fields are `startTime`, `endTime`, `capacity`, `casualCapacity`.
-
-The `bookingStart` and `bookingEnd` depends on the `Semester` that this schedule is related to, hence aren't recorded.
-
-The default close time would just be a day before the session starts.
+The `bookingStart` and `bookingEnd` depends on the `Semester` that this schedule is related to, hence aren't recorded. The default close time (`bookingEnd`) would just be a day before the session starts.
 
 | Field          | Type      | Description                              | Example Value               |
 | -------------- | --------- | ---------------------------------------- | --------------------------- |
@@ -89,13 +93,18 @@ The default close time would just be a day before the session starts.
 | casualCapacity | number    | Maximum capacity of casuals.             | 5                           |
 | semester       | string    | The document ID of the session           |                             |
 
-## `gameSession` collection
+## `GameSession` collection
+
+The `GameSession` collection is used to store the copies of data from `GameSessionSchedule`, this acts as a child beneath `GameSession` and has more relevant booking information. This is used to store the actual game sessions that are created from the schedule.
 
 Most fields in this collection are derived from `gameSessionSchedule`.
 
-The `startTime` and `endTime` are derived from `gameSessionSchedule` although represent the actual time of the session (instead of using `01 January 1970 at 12:00:00`, it would be `06 September 2024 at 12:00:00`). The `gameSessionSchedule` is used to derive the `bookingStart` and `bookingEnd` times.
+> [!NOTE]
+> Note that the `bookingStart`, `bookingEnd`, `startTime`, `endTime`, `capacity`, `casualCapacity` are all derived from `gameSessionSchedule`, although are kept as these fields may be edited during the semester in the case of changes.
+>
+> As for `bookingStart` and `bookingEnd`, these are joined by the `gameSessionSchedule` collection to ensure consistency. It is possible to create two extra fields `bookingStart` and `bookingEnd` in the `gameSessionSchedule` collection to customise each `GameSession` but this is not done as it would be redundant.
 
-Note that the `bookingOpen`, `bookingClose`, `startTime`, `endTime`, `capacity`, `casualCapacity` all inherit from `gameSessionSchedule`, although are kept as these fields may be edited during the semester in the case of changes.
+The `startTime` and `endTime` represent the actual time of the session (instead of using `01 January 1970 at 12:00:00`, it would be `06 September 2024 at 12:00:00`).
 
 `gameSessionSchedule` is left as an optional field in case a `gameSession` doesn't need a template.
 
@@ -109,9 +118,9 @@ Note that the `bookingOpen`, `bookingClose`, `startTime`, `endTime`, `capacity`,
 | capacity             | number              | Max capacity of members | 60                            |
 | casualCapacity       | number              | Max capacity of casuals | 5                             |
 
-## `booking` collection
+## `Booking` collection
 
-This acts as a bridge between the `user`, and `gameSession` collections. It essentially marks that a user has a reservation on a certain session. The amount of `booking`'s there are for a `gameSession` should supposedly limit the amount of available slots.
+The `Booking` collection acts as a bridge between the `user`, and `gameSession` collections. It essentially marks that a user has a reservation on a certain session. The amount of `booking`'s there are for a `gameSession` should supposedly limit the amount of available slots.
 
 | Field       | Type        | Description                                     | Example Value      |
 | ----------- | ----------- | ----------------------------------------------- | ------------------ |
