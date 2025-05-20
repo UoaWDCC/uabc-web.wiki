@@ -19,6 +19,11 @@ Our production is manually deployed within Actions, you can run a manual workflo
 
 <img width="300" alt="Screenshot 2025-04-12 at 8 35 30 PM" src="https://github.com/user-attachments/assets/122b01e6-b09e-4083-8cff-78d322e7d42f" />
 
+## Storybook
+
+The storybook URL is: https://uoawdcc.github.io/uabc-web/
+
+Our storybook is automatically deployed with Actions whenever a pull request that changes `package.json` or `packages/**`.
 
 ### Configuration
 
