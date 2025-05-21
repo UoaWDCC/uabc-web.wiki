@@ -27,7 +27,8 @@ The `Authentication` collection manages the authentication of the user. It is us
 | ------------------ | -------- | -------------------------------------------- | ------------- |
 | id                 | string   | The document ID                              |               |
 | user               | User     | The user that's related to this auth         |               |
-| type               | string   | The type of authentication used              | oauth         |
+| email              | string   | The user email that's related to this auth   |               |
+| password?          | string   | The hashed password                          |               |
 | provider           | 'google' | The provider of the authentication used      | google        |
 | providerAccountId? | string   | The google account id                        |               |
 | refreshToken?      | string   | The refresh token of the user authentication |               |
