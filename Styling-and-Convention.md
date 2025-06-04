@@ -1,19 +1,11 @@
-## Linting and prettier
-
-**Linting:**
-
-We use [ESLint](https://eslint.org) to enforce consistent code styling, and possibly catch some issues. 
+## Biome for Linting and Prettier
 
 ```bash
-pnpm lint
+pnpm biome format . # Check formatting
+pnpm biome lint .   # Check linting
+pnpm biome check .  # Check both
 ```
 
-We use [Prettier](https://prettier.io) to automatically format our code, most editors have this built in.
+## File and Folder Names
 
-```bash
-pnpm prettier --check .
-```
-
-## File names
-
-We are using `kebab-case` for file names
+We are using `kebab-case` for file names and for folders, we are using `PascalCase`
