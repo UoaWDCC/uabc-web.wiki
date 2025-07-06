@@ -49,8 +49,12 @@ The `User` collection manages the user data. A few of the fields here are option
 | lastName             | string                | Last name of the user            | Doe               |
 | gender?              | string                | Gender of the user               | Non Binary        |
 | phoneNumber?         | string                | Phone number of the user         | 021 2345 6789     |
-| ethnicity?           | string                | Ethnicity of the user            | Asian             |
-| dietaryRequirements? | string                | Dietary requirements of the user | 021 2345 6789     |
+| playLevel?           | PlayLevel             | The play level of the user       | beginner          |
+| gender?              | Gender                | The gender of the user           |                   |
+| dietaryRequirements? | string                | Dietary requirements of the user | Vegan             |
+| studentId?           | string                | The student ID of the user       | 1234565677        |
+| studentUpi?          | string                | The student UPI of the user      | abc123            |
+| university?          | string                | The university of the user       | UoA               |
 | role                 | member\|casual\|admin | Internal system role of the user | member            |
 | remainingSessions    | number                | Remaining court booking sessions | 12                |
 | email                | string                | The email of the user            | johndoe@gmail.com |
