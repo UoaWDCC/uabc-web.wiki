@@ -134,6 +134,20 @@ The `Booking` collection acts as a bridge between the `user`, and `gameSession` 
 | gameSession | GameSession | The document of the game session                |                    |
 | playLevel   | PlayLevel   | The player's skill level                        | PlayLevel.beginner |
 
+## `Event` collection
+
+This collection is used to display, and help club admins manage events and display information on the website.
+
+| Field            | Type     | Description                        | Example Value      |
+| ---------------- | -------- | ---------------------------------- | ------------------ |
+| id               | string   | The document ID                    |                    |
+| title            | string   | The name of the event              | UABC Welcome Party |
+| longDescription  | richText | The long description of the event  |                    |
+| shortDescription | text     | The short description of the event | A cool event       |
+| eventImage       | Media    | The image preview of the event     |                    |
+| button1          | Link     | The 1st button link of the event   |                    |
+| button2          | Link     | The 2nd button link of the event   |                    |
+
 ### Notes:
 
 **Converting `timestamp` to actual time of day**
