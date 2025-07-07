@@ -92,6 +92,7 @@ The `bookingStart` and `bookingEnd` depends on the `Semester` that this schedule
 | Field          | Type      | Description                              | Example Value               |
 | -------------- | --------- | ---------------------------------------- | --------------------------- |
 | id             | string    | The document ID                          |                             |
+| day            | Weekday   | The game session day                     | monday                      |
 | startTime      | timestamp | Time when the game session actually is   | 01 January 1970 at 12:00:00 |
 | endTime        | timestamp | Time when the game session actually ends | 01 January 1970 at 12:00:00 |
 | capacity       | number    | Maximum capacity of members.             | 10                          |
@@ -109,7 +110,7 @@ Most fields in this collection are derived from `gameSessionSchedule`.
 >
 > As for `bookingStart` and `bookingEnd`, these are joined by the `gameSessionSchedule` collection to ensure consistency. It is possible to create two extra fields `bookingStart` and `bookingEnd` in the `gameSessionSchedule` collection to customise each `GameSession` but this is not done as it would be redundant.
 
-The `startTime` and `endTime` represent the actual time of the session (instead of using `01 January 1970 at 12:00:00`, it would be `06 September 2024 at 12:00:00`).
+The `startTime` and `endTime` represent the actual time of the session (instead of using `12:00:00`, it would be `06 September 2024 at 12:00:00`).
 
 `gameSessionSchedule` is left as an optional field in case a `gameSession` doesn't need a template.
 
@@ -118,8 +119,8 @@ The `startTime` and `endTime` represent the actual time of the session (instead 
 | id                   | string              | The document ID         |                               |
 | gameSessionSchedule? | GameSessionSchedule | Document ID             |                               |
 | semester             | Semester            | The Semester document   |                               |
-| startTime            | timestamp           | Game session start time | 06 September 2024 at 00:00:00 |
-| endTime              | timestamp           | Game session end time   | 06 September 2024 at 00:00:00 |
+| startTime            | timestamp           | Game session start time | 06 September 2024 at 12:30:00 |
+| endTime              | timestamp           | Game session end time   | 06 September 2024 at 14:00:00 |
 | capacity             | number              | Max capacity of members | 60                            |
 | casualCapacity       | number              | Max capacity of casuals | 5                             |
 
