@@ -47,7 +47,6 @@ The `User` collection manages the user data. A few of the fields here are option
 | id                   | string                | The document ID                  |                   |
 | firstName            | string                | First name of the user           | John              |
 | lastName             | string                | Last name of the user            | Doe               |
-| gender?              | string                | Gender of the user               | Non Binary        |
 | phoneNumber?         | string                | Phone number of the user         | 021 2345 6789     |
 | playLevel?           | PlayLevel             | The play level of the user       | beginner          |
 | gender?              | Gender                | The gender of the user           |                   |
