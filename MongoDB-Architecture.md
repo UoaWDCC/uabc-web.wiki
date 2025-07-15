@@ -91,6 +91,8 @@ The `bookingStart` and `bookingEnd` depends on the `Semester` that this schedule
 | Field          | Type      | Description                              | Example Value               |
 | -------------- | --------- | ---------------------------------------- | --------------------------- |
 | id             | string    | The document ID                          |                             |
+| name           | string    | The name                                 | UoA Rec Center              |
+| location       | string    | The location                             | 17 Symonds St               |
 | day            | Weekday   | The game session day                     | monday                      |
 | startTime      | timestamp | Time when the game session actually is   | 01 January 1970 at 12:00:00 |
 | endTime        | timestamp | Time when the game session actually ends | 01 January 1970 at 12:00:00 |
@@ -113,10 +115,14 @@ The `startTime` and `endTime` represent the actual time of the session (instead 
 
 `gameSessionSchedule` is left as an optional field in case a `gameSession` doesn't need a template.
 
+`name` and `location` are optional for one-off booking sessions where the parent schedule can't be referenced.
+
 | Field                | Type                | Description             | Example Value                 |
 | -------------------- | ------------------- | ----------------------- | ----------------------------- |
 | id                   | string              | The document ID         |                               |
 | gameSessionSchedule? | GameSessionSchedule | Document ID             |                               |
+| name?                | string              | The name                | UoA Rec Center                |
+| location?            | string              | The location            | 17 Symonds St                 |
 | semester             | Semester            | The Semester document   |                               |
 | startTime            | timestamp           | Game session start time | 06 September 2024 at 12:30:00 |
 | endTime              | timestamp           | Game session end time   | 06 September 2024 at 14:00:00 |
