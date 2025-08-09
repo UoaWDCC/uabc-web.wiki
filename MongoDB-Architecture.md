@@ -115,7 +115,10 @@ The `startTime` and `endTime` represent the actual time of the session (instead 
 
 `gameSessionSchedule` is left as an optional field in case a `gameSession` doesn't need a template.
 
-`name` and `location` are optional for one-off booking sessions where the parent schedule can't be referenced.
+`name` and `location` are optional for one-off booking sessions where the parent schedule can't be referenced. 
+
+> [!NOTE]
+> `name` and `location` are "virtualised" in API routes from their parent `GameSessionSchedule` document when available. This is to make it easier in the frontend to access `location` and `name` without to have tricky logic checking if a parent document is available. 
 
 | Field                | Type                | Description             | Example Value                 |
 | -------------------- | ------------------- | ----------------------- | ----------------------------- |
