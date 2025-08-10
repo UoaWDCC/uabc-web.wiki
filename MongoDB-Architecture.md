@@ -119,6 +119,8 @@ The `startTime` and `endTime` represent the actual time of the session (instead 
 
 > [!NOTE]
 > `name` and `location` are "virtualised" in API routes from their parent `GameSessionSchedule` document when available. This is to make it easier in the frontend to access `location` and `name` without to have tricky logic checking if a parent document is available. 
+>
+> `openTime` is included and derived from the parent `Semester` and also `startTime` to make it easier to query in backend, and check in frontend
 
 | Field                | Type                | Description             | Example Value                 |
 | -------------------- | ------------------- | ----------------------- | ----------------------------- |
@@ -129,6 +131,7 @@ The `startTime` and `endTime` represent the actual time of the session (instead 
 | semester             | Semester            | The Semester document   |                               |
 | startTime            | timestamp           | Game session start time | 06 September 2024 at 12:30:00 |
 | endTime              | timestamp           | Game session end time   | 06 September 2024 at 14:00:00 |
+| openTime             | timestamp           | Game session open time  | 04 September 2024 at 09:30:00 |
 | capacity             | number              | Max capacity of members | 60                            |
 | casualCapacity       | number              | Max capacity of casuals | 5                             |
 
