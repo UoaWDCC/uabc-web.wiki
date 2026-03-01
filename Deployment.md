@@ -8,7 +8,7 @@ fly instance stuck on [1/2] Waiting for xxxxxxxxxxxxxx [app] to have state: star
 
 To fix this:
 
-```bash
+```sh
 fly machine start xxxxxxxxxxxxxx
 ```
 
