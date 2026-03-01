@@ -1,3 +1,17 @@
+## Issues with deployment
+
+Fly is pretty bad and often has issues. One of the common issues are:
+
+```
+fly instance stuck on [1/2] Waiting for xxxxxxxxxxxxxx [app] to have state: started
+```
+
+To fix this:
+
+```bash
+fly machine start xxxxxxxxxxxxxx
+```
+
 ## Staging:
 
 The staging URL is: https://wdcc-uabc-staging.fly.dev/
